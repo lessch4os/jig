@@ -1,0 +1,3 @@
+.DS_Store
+# everything this machine produces: project files, plans, ticket state, notes
+/data/

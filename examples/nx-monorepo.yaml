@@ -1,0 +1,31 @@
+# Copy to ~/jig/data/projects/<name>.yaml. Only `match` is required.
+match: gitlab.com/acme/platform
+base: develop
+env_setup: source ~/.zshrc >/dev/null 2>&1
+setup: ~/jig/tools/new-worktree.sh
+install: pnpm i --frozen-lockfile --prefer-offline
+checks:
+  - pnpm nx run-many -t lint typecheck test build -p {project} --parallel=1
+ticket:
+  type: jira          # jira | none
+  cloud_id: <cloud id>
+review:
+  type: mr            # mr | pr | none
+  repo: acme/platform
+  project_id: <number>
+  bot: <review bot username, or none>
+  recheck: "<comment that asks the bot to review again>"
+  reply_tags_author: true
+  squash: true
+  delete_branch: true
+  close_line: "Closes {key}"
+commit:
+  format: "type: {key} Short sentence"
+  attribution: false
+pipeline: gitlab      # gitlab | github | none
+deploy:
+  mode: manual        # manual | auto | none
+  verify: |
+    How to tell that the deployed change works.
+notes: |
+  Anything that does not fit a key.

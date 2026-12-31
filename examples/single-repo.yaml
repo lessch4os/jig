@@ -1,0 +1,14 @@
+# A repo with one command and no tickets, reviews or pipeline.
+match: github.com/me/side-project
+base: main
+setup: ~/jig/tools/new-worktree.sh
+install: npm ci
+checks:
+  - npm run verify
+ticket:
+  type: none
+review:
+  type: none
+pipeline: none
+deploy:
+  mode: none
